@@ -1,4 +1,4 @@
-# Roadmap de desarrollos
+# Tablero de desarrollos
 
 Tablero web para planificar los desarrollos tecnológicos de un equipo. Funciona en computador y celular, sin cuentas y sin instalar nada.
 
@@ -65,10 +65,19 @@ Luego reemplaza el archivo en GitHub con **Add file > Upload files**.
 
 **Para que otra persona también pueda publicar cambios:** en el repositorio, **Settings > Collaborators > Add people**. Debe tener cuenta de GitHub.
 
+**Para publicar una versión nueva:** descomprime el zip, entra al repositorio, **Add file > Upload files**, arrastra todos los archivos y presiona **Commit changes**. Los que tienen el mismo nombre se reemplazan. Los desarrollos ya ingresados no se tocan.
+
 ## 6. Cómo calcula
 
 - **Plazos:** días hábiles, sin fines de semana ni feriados nacionales de Chile. Una semana son 5 días hábiles. No considera feriados regionales ni los que se creen por ley a futuro.
 - **Avance del roadmap:** Por desarrollar 0 %, En desarrollo 33 %, En revisión 67 %, Finalizado 100 %. El de cada equipo es el promedio simple de sus desarrollos. Refleja la etapa, no las horas trabajadas.
 - **Replanificar:** un desarrollo a la vez por equipo, primero la prioridad más alta, sin empezar antes de que terminen sus dependencias. Lo que bloquea a un desarrollo prioritario se adelanta con él. Lo que está «Por estimar» no recibe fechas. Muestra la propuesta antes de aplicarla.
 
-La tipografía Public Sans se distribuye con licencia SIL OFL (ver `public-sans-licencia.txt`).
+## 7. Si la página no abre en un computador
+
+- **Muestra «La red está demorando la carga»:** el archivo llegó a medias. Reintenta. Si con los datos del celular funciona y en la oficina no, la red institucional lo está frenando: pide a informática que permita `TU-USUARIO.github.io` y la dirección de tu base de Firebase.
+- **Muestra «No se pudo abrir el tablero»:** prueba otro navegador y guarda una foto del detalle técnico que aparece ahí.
+- **Se ve la versión anterior:** recarga con Ctrl + F5.
+- **La página abre, pero el equipo dice «Sin conexión»:** la red bloquea Firebase. Lo que edites queda guardado en ese navegador y se envía cuando haya conexión.
+
+La tipografía Figtree se distribuye con licencia SIL OFL (ver `figtree-licencia.txt`).

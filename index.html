@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roadmap de desarrollos</title>
+<title>Tablero de desarrollos</title>
 <meta name="description" content="Tablero para planificar los desarrollos tecnológicos del equipo.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#16323d">
-<meta name="apple-mobile-web-app-title" content="Roadmap">
+<meta name="theme-color" content="#eef1f5">
+<meta name="apple-mobile-web-app-title" content="Desarrollos">
 <!-- Solo permite conectarse a este mismo sitio y a bases de datos Firebase -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,121 +17,123 @@
 <style>
 /* ============ 1. COLORES Y TIPOGRAFÍA: cambiar aquí para ajustar el aspecto ============ */
 :root{
-  --fondo:#e8edef; --superficie:#fff; --tinta:#16323d; --tinta2:#4d636c; --linea:#c5d0d4;
-  --via:#1c6478; --via-suave:#d3e3e8;
-  --alta:#b23c2a; --media:#946000; --baja:#566c78;
-  --ok:#26734f; --conf:#a32f1e; --conf-f:#fbe9e5; --avis:#7d5300; --avis-f:#fbf0d7;
-  --r:6px;
+  --fondo:#eef1f5; --superficie:#fff; --panel:#e3e8ef; --tinta:#1c2738; --tinta2:#556173; --linea:#ccd4de;
+  --azul:#2368ad; --azul-claro:#8db4df; --azul-suave:#dbe7f4; --oscuro:#2b3a56;
+  --alta:#b5475d; --media:#b87a2c; --baja:#6b8299;
+  --ok:#2f7f5c; --conf:#a5313f; --conf-f:#fae8ea; --avis:#8a5310; --avis-f:#fbf0de; --insig:#a9641b;
+  --r:8px;
 }
-@font-face{font-family:"Public Sans";src:url(public-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
 /* ============ 2. ESTILOS ============ */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.45 "Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;min-height:100dvh}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.45 "Figtree","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums;min-height:100vh}
 h1,h2,h3,p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid #4a9db5;outline-offset:2px}
+a{color:var(--azul)}
+:focus-visible{outline:3px solid #5b9bdc;outline-offset:2px}
 [hidden]{display:none!important}
-.btn{border:1px solid var(--linea);background:var(--superficie);border-radius:var(--r);padding:8px 13px;min-height:40px;font-weight:550;white-space:nowrap}
-.btn:hover{border-color:var(--via)}
-.btn.prim{background:var(--via);border-color:var(--via);color:#fff}
-.btn.prim:hover{background:#164f60}
+.btn{border:1px solid transparent;background:var(--superficie);border-radius:var(--r);padding:8px 14px;min-height:40px;font-weight:550;white-space:nowrap;box-shadow:0 1px 2px rgba(28,39,56,.1)}
+.btn:hover{border-color:var(--azul-claro)}
+.btn.prim{background:var(--oscuro);color:#fff}
+.btn.prim:hover{background:#1d2a41}
 .btn.pel{color:var(--conf)}
-.btn.pel.seguro{background:var(--conf);border-color:var(--conf);color:#fff}
+.btn.pel.seguro{background:var(--conf);color:#fff}
 .btn:disabled{opacity:.5;cursor:default}
+dialog .btn:not(.prim):not(.seguro){border-color:var(--linea);box-shadow:none}
 .sutil{color:var(--tinta2)}
 
-.cab{background:var(--tinta);color:#fff;padding:calc(12px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) 12px max(24px,env(safe-area-inset-left));display:flex;align-items:center;gap:10px}
-.cab h1{font-size:20px;font-weight:650;letter-spacing:-.01em;margin-right:auto;line-height:1.2}
-.cab .btn{background:transparent;border-color:#4d6b77;color:#fff}
-.cab .btn:hover{border-color:#fff}
-.cab .btn.prim{background:#fff;border-color:#fff;color:var(--tinta)}
-.cab .btn.prim:hover{background:#dfe9ec}
+.cab{display:flex;align-items:center;gap:10px;padding:calc(20px + env(safe-area-inset-top)) max(26px,env(safe-area-inset-right)) 0 max(26px,env(safe-area-inset-left))}
+.cab>div{margin-right:auto;min-width:0}
+.cab h1{font-size:25px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.cab p{color:var(--tinta2)}
+.cab .lig{background:none;box-shadow:none;color:var(--tinta2)}
+.cab .lig:hover{background:var(--panel);border-color:transparent}
+.num{display:inline-block;min-width:21px;padding:0 6px;border-radius:11px;background:var(--conf);color:#fff;font-size:13px;line-height:21px;font-weight:650;text-align:center;margin-left:5px}
+.num.avis{background:var(--insig)}
 #bEquipo{display:flex;align-items:center;gap:8px}
-#bEquipo i{width:9px;height:9px;border-radius:50%;background:#93a9b2;flex:none}
-#bEquipo[data-e=ok] i{background:#5fd39b}
-#bEquipo[data-e=off] i{background:#f3b63f}
-
-.barra{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:16px 24px 12px}
-.res{display:flex;gap:22px;margin:0}
-.res div{display:flex;flex-direction:column-reverse}
-.res dt{font-size:13px;color:var(--tinta2)}
-.res dd{margin:0;font-size:25px;font-weight:650;line-height:1.1}
-.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
-.ctl select{border:1px solid var(--linea);background:var(--superficie);border-radius:var(--r);min-height:40px;padding:0 8px;max-width:190px}
-.ctl select.on{border-color:var(--via);background:var(--via-suave);font-weight:600}
-.filtros{display:contents}
-.vista{display:flex;background:#d2dcdf;border-radius:var(--r);padding:3px}
-.vista button{border:0;background:none;padding:6px 14px;min-height:34px;border-radius:4px;font-weight:550}
-.vista button[aria-pressed=true]{background:var(--superficie);font-weight:650}
-.btn.conf{color:var(--conf);border-color:#dfa89e;background:var(--conf-f)}
-.btn.avis{color:var(--avis);border-color:#e0c683;background:var(--avis-f)}
+#bEquipo i{width:9px;height:9px;border-radius:50%;background:#94a1b2;flex:none}
+#bEquipo[data-e=ok] i{background:#2f9a6b}
+#bEquipo[data-e=off] i{background:#d9902a}
 #bFiltros{display:none}
 
-main{padding:0 24px 90px}
+.resumen{display:flex;align-items:center;gap:12px 34px;padding:10px 26px 0}
+.res{display:flex;gap:32px;margin:0}
+.res div{display:flex;flex-direction:column-reverse}
+.res dt{font-size:14px;color:var(--tinta2)}
+.res dd{margin:0;font-size:29px;font-weight:700;line-height:1.15}
+.avz{display:flex;align-items:center;gap:26px;flex:1;max-width:640px;color:var(--tinta2);font-size:14px;white-space:nowrap}
+.avz div{flex:1;display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--panel)}
+.avz i{display:block;height:100%;transition:width .25s}
+
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 26px 14px}
+.ctl select{border:1px solid transparent;background:var(--superficie);border-radius:var(--r);min-height:40px;padding:0 10px;max-width:220px;font-weight:500;box-shadow:0 1px 2px rgba(28,39,56,.1)}
+.ctl select.on{border-color:var(--azul);background:var(--azul-suave);font-weight:600}
+.filtros{display:contents}
+.vista{display:flex;margin-left:auto;background:var(--superficie);border-radius:var(--r);box-shadow:0 1px 2px rgba(28,39,56,.1)}
+.vista button{border:0;background:none;padding:8px 17px;min-height:40px;border-radius:var(--r);font-weight:550;color:var(--tinta2)}
+.vista button[aria-pressed=true]{background:var(--oscuro);color:#fff}
+
+main{padding:0 26px 90px}
+.espera{max-width:560px;padding:26px 0}
+.espera h2{font-size:19px;margin-bottom:6px}
+.espera p{margin-bottom:12px;color:var(--tinta2)}
 /* Tablero */
-.tab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(238px,1fr);gap:0 18px;align-items:stretch;overflow-x:auto;padding:6px 0 20px;scrollbar-width:thin}
-.col{display:flex;flex-direction:column;min-width:0}
-.col>header{position:relative;display:flex;align-items:center;gap:10px;padding-bottom:12px}
-.est{position:relative;z-index:2;width:34px;height:34px;border-radius:50%;border:3px solid var(--via);background:var(--superficie);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
-.col[data-e=fin] .est{border-color:var(--ok);background:var(--ok);color:#fff}
-.col h2{font-size:15.5px;font-weight:650;background:var(--fondo);padding:0 10px;margin-left:-10px;position:relative;z-index:1;white-space:nowrap}
-.col:not(:last-child)>header::after{content:"";position:absolute;left:30px;right:-22px;top:15.5px;height:3px;background:var(--via)}
-.ord{margin-left:auto;position:relative;z-index:1;border:0;background:var(--fondo);color:var(--via);font-size:13px;font-weight:600;padding:6px 8px;border-radius:4px}
-.ord:hover{text-decoration:underline}
-.lista{list-style:none;margin:0;padding:0 0 40px;flex:1;min-height:200px;border-radius:var(--r)}
-.col.sobre .lista{background:#dae5e8;box-shadow:0 0 0 6px #dae5e8}
-.vacio{color:var(--tinta2);font-size:14px;padding:14px 4px}
-.tj{position:relative;background:var(--superficie);border-radius:var(--r);padding:11px 12px 10px 17px;margin-bottom:9px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border:1px solid #d3dcdf;overflow:hidden;overflow-wrap:anywhere}
-.tj::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--p)}
-.tj:hover{border-color:#86a3ad}
+.tab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(248px,1fr);gap:0 16px;align-items:stretch;overflow-x:auto;padding:2px 2px 18px;scrollbar-width:thin}
+.col{display:flex;flex-direction:column;min-width:0;background:var(--panel);border-radius:12px;padding:10px 10px 4px}
+.col>header{display:flex;align-items:center;gap:2px;padding:0 2px 8px 6px}
+.col h2{font-size:15.5px;font-weight:650;margin-right:auto;white-space:nowrap}
+.col .cta{color:var(--tinta2);font-size:14px;margin-right:5px}
+.ico{border:0;background:none;color:var(--tinta2);width:34px;height:34px;border-radius:6px;display:grid;place-items:center;padding:0}
+.ico:hover{background:#d2dae4;color:var(--tinta)}
+.ico:disabled{opacity:.35;background:none;cursor:default}
+.lista{list-style:none;margin:0;padding:0 0 36px;flex:1;min-height:180px}
+.col.sobre{background:#d3deeb}
+.vacio{color:var(--tinta2);font-size:14px;padding:18px 8px;text-align:center}
+.tj{position:relative;background:var(--superficie);border-radius:10px;padding:10px 13px 11px 18px;margin-bottom:10px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden;overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(28,39,56,.12)}
+.tj::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--p)}
+.tj:hover{box-shadow:0 0 0 1.5px var(--azul-claro)}
 [data-p=alta]{--p:var(--alta)}[data-p=media]{--p:var(--media)}[data-p=baja]{--p:var(--baja)}
-.tj h3{font-size:15px;font-weight:620;line-height:1.3}
-.tj .l1{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;font-size:13px;margin-top:6px;color:var(--tinta2)}
-.eq{font-weight:650;color:var(--tinta)}
-.pr{display:inline-flex;align-items:center;gap:5px;color:var(--p);font-weight:620;font-size:13px}
+.tj h3{font-size:15.5px;font-weight:620;line-height:1.3;margin:2px 0 7px}
+.tj .l{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:var(--tinta2);min-height:21px}
+.pr{display:inline-flex;align-items:center;gap:6px;color:var(--p);font-weight:620}
 .pr svg{flex:none}
-.ins{font-size:12.5px;font-weight:620;border-radius:4px;padding:1px 7px;display:inline-block}
-.ins.conf{color:var(--conf);background:var(--conf-f)}.ins.avis{color:var(--avis);background:var(--avis-f)}
+.ins{flex:none;font-size:12.5px;font-weight:700;border-radius:11px;padding:0 8px;line-height:21px;background:var(--insig);color:#fff;white-space:nowrap}
 .tj.orig{opacity:.35}
-.fant{position:fixed;z-index:50;pointer-events:none;margin:0;transform:rotate(1.5deg);box-shadow:0 12px 28px rgba(22,50,61,.3);left:0;top:0}
-.marca{list-style:none;height:44px;border:2px dashed var(--via);border-radius:var(--r);margin-bottom:9px;background:var(--via-suave)}
+.fant{position:fixed;z-index:50;pointer-events:none;margin:0;transform:rotate(1.5deg);box-shadow:0 12px 28px rgba(28,39,56,.3);left:0;top:0}
+.marca{list-style:none;height:44px;border:2px dashed var(--azul);border-radius:10px;margin-bottom:10px;background:var(--azul-suave)}
 body.arr{cursor:grabbing}body.arr *{cursor:grabbing!important}
-.inicio{max-width:520px;padding:34px 0 10px}
-.inicio h2{font-size:24px;font-weight:650;letter-spacing:-.01em;margin-bottom:8px}
-.inicio p{margin-bottom:16px;color:var(--tinta2)}
 
 /* Roadmap */
-.rm{background:var(--superficie);border-radius:var(--r);border:1px solid #d3dcdf}
-.rfila{display:grid;grid-template-columns:minmax(200px,1.15fr) minmax(340px,1.7fr) 170px;gap:20px;align-items:center;padding:11px 18px;width:100%;text-align:left;border:0;background:none}
-button.rfila{border-top:1px solid #e3e9eb}
-button.rfila:hover{background:#f3f7f8}
-.rcab{position:sticky;top:0;background:var(--superficie);z-index:3;font-size:13px;color:var(--tinta2);border-radius:var(--r);border-bottom:1px solid var(--linea)}
-.rcab .hit{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
-.rgr{display:flex;align-items:center;gap:14px;padding:22px 18px 9px}
-.rgr h2{font-size:18px;font-weight:680}
-.rgr .pb{flex:0 1 180px;height:6px;border-radius:3px;background:var(--via-suave);overflow:hidden}
-.rgr .pb i{display:block;height:100%;background:var(--via)}
-.rn{font-weight:600;overflow-wrap:anywhere;line-height:1.3}
-.rm .l1{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:13px;color:var(--tinta2);margin-top:3px;font-weight:400}
+.rm{background:var(--superficie);border-radius:12px;box-shadow:0 1px 2px rgba(28,39,56,.1);padding-bottom:10px}
+.rfila{display:grid;grid-template-columns:minmax(200px,1.1fr) minmax(400px,2.2fr) 205px;gap:18px;align-items:center;padding:11px 20px;width:100%;text-align:left;border:0;background:none}
+button.rfila:hover{background:#f3f6fa}
+.rcab{position:sticky;top:0;background:var(--superficie);z-index:3;border-radius:12px 12px 0 0;border-bottom:1px solid var(--linea)}
+.rcab .hit{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-weight:650;font-size:14.5px}
+.rcab .hit span span{color:var(--tinta2);font-weight:450}
+.rgr{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 11px;padding:18px 20px 6px;font-size:14px;color:var(--tinta2)}
+.rgr h2{font-size:17px;font-weight:700;color:var(--tinta)}
+.rno{position:relative;padding-left:23px}
+.rno::before{content:"";position:absolute;left:1px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--p)}
+.rn{font-weight:620;overflow-wrap:anywhere;line-height:1.3}
+.rl{font-size:13.5px;color:var(--tinta2);margin-top:2px;font-weight:400}
 .via{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;height:28px}
 .via i{position:relative;display:grid;place-items:center;height:28px}
-.via i::before{content:"";position:absolute;right:50%;left:-50%;top:12px;height:4px;background:var(--linea)}
+.via i::before{content:"";position:absolute;right:50%;left:-50%;top:12.5px;height:3px;background:none}
 .via i:first-child::before{display:none}
-.via i::after{content:"";width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid var(--linea);z-index:1;grid-area:1/1}
-.via i.h::before{background:var(--via)}.via i.h::after{background:var(--via);border-color:var(--via)}
-.via i.a::after{width:28px;height:28px;background:#fff;border:8px solid var(--via)}
-.via.f i.h::before{background:var(--ok)}.via.f i.h::after{background:var(--ok);border-color:var(--ok)}
+.via i::after{content:"";width:9px;height:9px;border-radius:50%;background:#c9d2dd;z-index:1}
+.via i.h::before{background:var(--azul)}.via i.h::after{width:15px;height:15px;background:var(--azul)}
+.via i.a::after{width:22px;height:22px}
+.via.f i.h::before,.via.f i.h::after{background:var(--ok)}
 .restado{display:none}
-.rfe{font-size:13.5px}
+.rfe{font-size:14px;color:var(--tinta2);display:flex;gap:8px;justify-content:flex-end;align-items:center;text-align:right}
 
 /* Paneles */
-dialog{border:0;padding:0;color:var(--tinta);background:var(--superficie);width:min(500px,100vw);max-width:none;margin:0 0 0 auto;height:100dvh;max-height:none}
-dialog.ancho{width:min(920px,calc(100vw - 32px));height:auto;max-height:calc(100dvh - 40px);margin:auto;border-radius:10px}
-dialog.medio{width:min(560px,calc(100vw - 32px));height:auto;max-height:calc(100dvh - 40px);margin:auto;border-radius:10px}
-dialog::backdrop{background:rgba(22,50,61,.45)}
+dialog{border:0;padding:0;color:var(--tinta);background:var(--superficie);width:min(500px,100vw);max-width:none;margin:0 0 0 auto;height:100vh;height:100dvh;max-height:none}
+dialog.ancho{width:min(940px,calc(100vw - 32px));height:auto;max-height:calc(100vh - 40px);margin:auto;border-radius:14px}
+dialog.medio{width:min(560px,calc(100vw - 32px));height:auto;max-height:calc(100vh - 40px);margin:auto;border-radius:14px}
+dialog::backdrop{background:rgba(28,39,56,.45)}
 dialog[open]:not(.ancho):not(.medio){animation:entra .18s ease-out}
 @keyframes entra{from{transform:translateX(40px);opacity:.4}}
 .dl{display:flex;flex-direction:column;height:100%;max-height:inherit}
@@ -144,20 +146,19 @@ dialog[open]:not(.ancho):not(.medio){animation:entra .18s ease-out}
 .x:hover{background:var(--fondo)}
 .campo{display:block;margin-top:15px}
 .campo>span,fieldset legend{display:block;font-weight:600;font-size:14px;margin-bottom:5px;padding:0}
-.cpo input:not([type=checkbox]):not([type=radio]),.cpo select,.cpo textarea{width:100%;border:1px solid #9fb0b7;border-radius:var(--r);padding:9px 10px;min-height:42px;background:#fff}
+.cpo input:not([type=checkbox]):not([type=radio]),.cpo select,.cpo textarea{width:100%;border:1px solid #a3afbe;border-radius:var(--r);padding:9px 10px;min-height:42px;background:#fff}
 .cpo textarea{min-height:92px;resize:vertical}
 .cpo :disabled{background:var(--fondo);color:var(--tinta2)}
 fieldset{border:0;margin:15px 0 0;padding:0;min-width:0}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .chk{display:flex;gap:9px;align-items:flex-start;padding:7px 0;cursor:pointer}
-.chk input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--via);flex:none}
+.chk input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--azul);flex:none}
 .prs{display:flex;gap:8px}
-.prs label{flex:1;display:flex;justify-content:center;align-items:center;gap:6px;border:1px solid #9fb0b7;border-radius:var(--r);min-height:42px;cursor:pointer;color:var(--p);font-weight:620}
+.prs label{flex:1;display:flex;justify-content:center;align-items:center;gap:6px;border:1px solid #a3afbe;border-radius:var(--r);min-height:42px;cursor:pointer;color:var(--p);font-weight:620}
 .prs label:has(:checked){background:var(--p);border-color:var(--p);color:#fff}
-.prs label:has(:focus-visible){outline:3px solid #4a9db5;outline-offset:2px}
+.prs label:has(:focus-visible){outline:3px solid #5b9bdc;outline-offset:2px}
 .prs input{position:absolute;opacity:0;width:1px;height:1px;min-height:0!important}
-a{color:var(--via)}
-.deps{border:1px solid #9fb0b7;border-radius:var(--r);max-height:178px;overflow:auto;padding:3px 11px}
+.deps{border:1px solid #a3afbe;border-radius:var(--r);max-height:178px;overflow:auto;padding:3px 11px}
 .nota{font-size:13.5px;color:var(--tinta2);margin-top:6px}
 .err{color:var(--conf);font-weight:600;font-size:14px;margin-top:6px}
 .fic{display:grid;grid-template-columns:128px 1fr;gap:10px 14px;margin:14px 0}
@@ -166,7 +167,7 @@ a{color:var(--via)}
 .alr.conf{background:var(--conf-f);color:var(--conf)}.alr.avis{background:var(--avis-f);color:var(--avis)}
 button.alr{display:block;width:100%;border:0;text-align:left}
 button.alr:hover{text-decoration:underline}
-.enl{border:0;background:none;color:var(--via);font-weight:600;padding:0;text-align:left;text-decoration:underline;text-underline-offset:2px}
+.enl{border:0;background:none;color:var(--azul);font-weight:600;padding:0;text-align:left;text-decoration:underline;text-underline-offset:2px}
 .mov{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.mov .campo{flex:1;min-width:170px}
 .cod{display:block;background:var(--fondo);border-radius:var(--r);padding:10px 12px;font:12.5px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:170px;overflow:auto;margin:8px 0}
 .pasos{padding-left:20px;margin:12px 0}.pasos li{margin-bottom:16px;padding-left:4px}
@@ -176,42 +177,44 @@ button.alr:hover{text-decoration:underline}
 .rpo .campo{margin:0;width:180px}
 .rpt{width:100%;border-collapse:collapse;font-size:14px}
 .rpt th{text-align:left;font-weight:600;color:var(--tinta2);font-size:13px;padding:6px 8px;border-bottom:1px solid var(--linea)}
-.rpt td{padding:8px;border-bottom:1px solid #e3e9eb;vertical-align:middle}
+.rpt td{padding:8px;border-bottom:1px solid #e4e8ee;vertical-align:middle}
 .rpt td:first-child{font-weight:600;overflow-wrap:anywhere;min-width:150px}
 .rpt td small{display:block;font-weight:400;color:var(--tinta2);font-size:13px}
 .rpt input,.rpt select{min-height:36px!important;padding:5px 7px!important}
 .rpt [data-r=prio]{width:92px}.rpt .du{display:flex;gap:5px}.rpt .du input{width:62px!important}.rpt .du select{width:112px!important}
-.rpt .nuevo{font-weight:650;color:var(--via)}
+.rpt .nuevo{font-weight:650;color:var(--azul)}
 
-#av{position:fixed;inset:auto auto calc(22px + env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);margin:0;border:0;background:var(--tinta);color:#fff;border-radius:var(--r);padding:11px 16px;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 6px 22px rgba(22,50,61,.35)}
+#av{position:fixed;inset:auto auto calc(22px + env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);margin:0;border:0;background:var(--oscuro);color:#fff;border-radius:var(--r);padding:11px 16px;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 6px 22px rgba(28,39,56,.35)}
 #av button{border:0;background:none;color:#9fdcec;font-weight:650;margin-left:12px;padding:4px;text-decoration:underline}
 .solo-m{display:none}
 
-@media (max-width:1080px){.ctl{margin-left:0}}
+@media (max-width:1180px){.cab{flex-wrap:wrap}.cab .txl{display:none}.rfila{grid-template-columns:minmax(180px,1fr) minmax(320px,1.6fr) 175px}}
 @media (max-width:760px){
-  .cab{padding-left:16px;padding-right:16px;gap:8px}.cab h1{font-size:17px}
-  .cab .btn{padding:8px 10px;font-size:14px}
   .solo-d{display:none!important}.solo-m{display:inline}
-  .barra{padding:12px 16px 8px;gap:10px}
-  .res{width:100%;justify-content:space-between;gap:8px}.res dd{font-size:21px}
-  .ctl{width:100%}.vista{flex:1}.vista button{flex:1;padding:6px 8px}
+  .cab{padding-left:16px;padding-right:16px;gap:8px;padding-top:calc(14px + env(safe-area-inset-top))}
+  .cab>div{flex:1 1 120px}.cab h1{font-size:19px}.cab p{display:none}
+  .cab .btn{padding:8px 9px;font-size:14px}
+  .cab .fil2{order:2;flex:1 1 auto}
+  .corte{flex-basis:100%;height:0;order:1}
   #bFiltros{display:block}
+  .resumen{padding:12px 16px 0;flex-direction:column;align-items:stretch;gap:10px}
+  .res{justify-content:space-between;gap:8px}.res dt{font-size:13px}.res dd{font-size:23px}
+  .avz{gap:12px;font-size:13px}
+  .ctl{padding:12px 16px 10px}.vista{flex:1 1 100%;margin:0}.vista button{flex:1}
   .filtros{display:none;width:100%;gap:8px}.filtros.ab{display:grid;grid-template-columns:1fr 1fr}
   .filtros select{max-width:none;width:100%}
-  main{padding:0 0 96px}
-  .tab{grid-auto-columns:min(84vw,340px);gap:0 14px;padding:6px 16px 16px;scroll-snap-type:x mandatory;scroll-padding:16px;scrollbar-width:none}
+  main{padding:0 0 96px}.espera{padding:22px 16px}
+  .tab{grid-auto-columns:min(84vw,340px);gap:0 12px;padding:4px 16px 16px;scroll-snap-type:x mandatory;scroll-padding:16px;scrollbar-width:none}
   .tab.una{grid-auto-columns:100%}
   body.arr .tab{scroll-snap-type:none}
   .col{scroll-snap-align:start}
-  .inicio{padding:22px 16px 6px}
-  .rm{border-radius:0;border-width:1px 0}
-  .rcab{display:none}.rgr{padding:20px 16px 8px}
-  .rfila{grid-template-columns:1fr;gap:7px;padding:13px 16px}
+  .rm{border-radius:0;overflow:hidden}
+  .rcab{display:none}.rgr{padding:18px 16px 4px}
+  .rfila{grid-template-columns:1fr;gap:6px;padding:12px 16px;border-top:1px solid #e4e8ee}
   .restado{display:inline;color:var(--tinta);font-weight:620}
-  .via{margin:0 -5px}.rm{overflow:hidden}
-  .rgr .sutil{white-space:nowrap}.rgr .pb{flex:1 1 40px}
+  .rfe{justify-content:flex-start;text-align:left;padding-left:23px}
   #av{bottom:calc(82px + env(safe-area-inset-bottom))}
-  .nuevo-m{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 6px 18px rgba(22,50,61,.35);min-height:50px;padding:0 20px;border-radius:25px}
+  .nuevo-m{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 6px 18px rgba(28,39,56,.35);min-height:50px;padding:0 20px;border-radius:25px}
   dialog,dialog.ancho,dialog.medio{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}
   .dl>header,.dl>.cpo,.dl>footer{padding-left:16px;padding-right:16px}
   .dl>header{padding-top:calc(16px + env(safe-area-inset-top))}
@@ -227,30 +230,42 @@ button.alr:hover{text-decoration:underline}
 </head>
 <body>
 <header class="cab">
-  <h1>Roadmap de desarrollos</h1>
-  <button class="btn" id="bEquipo" data-ac="equipo"><i></i><span></span></button>
-  <button class="btn" data-ac="datos">Datos</button>
-  <button class="btn solo-d" data-ac="replan">Replanificar</button>
+  <div><h1>Tablero de desarrollos</h1><p>Operaciones estadísticas · equipo de implementación</p></div>
+  <button class="btn lig" id="bEquipo" data-ac="equipo" hidden><i></i><span></span></button>
+  <button class="btn lig" data-ac="datos">Datos</button>
+  <span class="corte solo-m"></span>
+  <button class="btn fil2" id="bAlertas" data-ac="alertas">Alertas</button>
+  <button class="btn" id="bFiltros" data-ac="filtros" aria-expanded="false" style="order:2">Filtros</button>
+  <button class="btn fil2" data-ac="replan">Replanificar</button>
   <button class="btn prim solo-d" data-ac="nuevo">Nuevo desarrollo</button>
 </header>
-<section class="barra" aria-label="Resumen y filtros">
-  <dl class="res" id="res"></dl>
-  <div class="ctl">
-    <button class="btn" id="bAlertas" data-ac="alertas"></button>
-    <button class="btn" id="bFiltros" data-ac="filtros" aria-expanded="false">Filtros</button>
-    <button class="btn solo-m" data-ac="replan">Replanificar</button>
-    <div class="filtros" id="filtros">
-      <select id="fPrio" aria-label="Filtrar por prioridad"></select>
-      <select id="fEst" aria-label="Filtrar por estado"></select>
-      <select id="fEq" aria-label="Filtrar por equipo"></select>
-      <button class="btn" id="bLimpiar" data-ac="limpiar" hidden>Quitar filtros</button>
-    </div>
-    <div class="vista" role="group" aria-label="Vista">
-      <button data-ac="vista" data-v="tablero">Tablero</button><button data-ac="vista" data-v="roadmap">Roadmap</button>
-    </div>
+<section class="resumen" aria-label="Resumen"><dl class="res" id="res"></dl><div class="avz" id="avz" hidden></div></section>
+<section class="ctl" aria-label="Filtros y vista" id="ctl" hidden>
+  <div class="filtros" id="filtros">
+    <select id="fPrio" aria-label="Filtrar por prioridad"></select>
+    <select id="fEst" aria-label="Filtrar por estado"></select>
+    <select id="fEq" aria-label="Filtrar por equipo"></select>
+    <button class="btn" id="bLimpiar" data-ac="limpiar">Limpiar filtros</button>
+  </div>
+  <div class="vista" role="group" aria-label="Vista">
+    <button data-ac="vista" data-v="tablero">Tablero</button><button data-ac="vista" data-v="roadmap">Roadmap</button>
   </div>
 </section>
-<main id="main"></main>
+<main id="main"><div class="espera" id="espera"><h2>Cargando el tablero…</h2><noscript><p>Este navegador tiene JavaScript desactivado. Actívalo para este sitio o abre la página en otro navegador.</p></noscript></div></main>
+<script>
+/* Si la aplicación no alcanza a partir, esto explica por qué en vez de dejar la pantalla en blanco. */
+(function(){
+  function decir(titulo, texto, detalle){
+    var e=document.getElementById("espera"); if(!e||window.listo)return;
+    e.innerHTML="<h2></h2><p></p><button class='btn prim'>Reintentar</button>"+(detalle?"<p style='margin-top:14px;font-size:13px'></p>":"");
+    e.querySelector("h2").textContent=titulo; e.querySelector("p").textContent=texto;
+    if(detalle)e.querySelectorAll("p")[1].textContent="Detalle técnico: "+detalle;
+    e.querySelector("button").onclick=function(){location.reload()};
+  }
+  window.addEventListener("error",function(ev){ if(ev.message)decir("No se pudo abrir el tablero","Prueba con otro navegador (Chrome, Edge o Firefox actualizado). Si sigue igual, envía una foto de este mensaje.",ev.message+" (línea "+ev.lineno+")") });
+  setTimeout(function(){decir("La red está demorando la carga","La página llegó incompleta. Espera un momento o reintenta. Si se repite solo en la red de la oficina, pide a informática que permita este sitio: "+location.hostname)},10000);
+})();
+</script>
 <button class="btn prim nuevo-m" data-ac="nuevo">Nuevo desarrollo</button>
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
 <div id="av" popover="manual" role="status"></div>
@@ -304,6 +319,9 @@ const dias = c=>c.dur?c.dur*(c.uni==="s"?DIAS_SEMANA:1):null;
 const fF = s=>s?new Intl.DateTimeFormat("es-CL",{day:"numeric",month:"short",...(s.slice(0,4)!==hoy().slice(0,4)&&{year:"numeric"}),timeZone:"UTC"}).format(aD(s)).replace(/-/g," "):"";
 const fTramo = (a,b)=>{if(a===b)return fF(a);let x=fF(a);if(a.slice(0,7)===b.slice(0,7))x=String(+a.slice(8));else if(a.slice(0,4)===b.slice(0,4))x=x.split(" ").slice(0,2).join(" ");return `${x} al ${fF(b)}`};
 const fRango = c=>c.ini&&c.fin?fTramo(c.ini,c.fin):c.ini?`Desde el ${fF(c.ini)}`:c.fin?`Hasta el ${fF(c.fin)}`:"Sin fechas";
+const fDia = s=>{const l=Math.abs(aD(s)-aD(hoy()))/864e5>330;return new Intl.DateTimeFormat("es-CL",{day:"numeric",month:"short",...(l&&{year:"numeric"}),timeZone:"UTC"}).format(aD(s)).replace(/-/g," ")};
+const fCorto = c=>c.ini&&c.fin?`${fDia(c.ini)} – ${fDia(c.fin)}`:c.ini?`Desde ${fDia(c.ini)}`:c.fin?`Hasta ${fDia(c.fin)}`:"Sin fechas";
+const fDurC = c=>c.dur?(c.uni==="s"?c.dur+" sem":pl(c.dur,"día")):"Por estimar";
 const fDur = c=>c.dur?pl(c.dur,c.uni==="s"?"semana":"día"):"Por estimar";
 
 /* ============ 5. DATOS Y SINCRONIZACIÓN ============ */
@@ -322,7 +340,7 @@ function guardar(){LS.set(conn?"copiaEquipo":"tarjetas",Object.fromEntries(Objec
 function superponer(){for(const[id,p]of Object.entries(pend)){if(p===null)delete cards[id];else{const c=norma(id,{...cards[id],...p});if(c)cards[id]=c}}}
 /* Único punto por donde pasan todos los cambios: {id:{campo:valor}} o {id:null} para eliminar */
 function cambiar(ch){
-  const mod=Date.now(),por=LS.get("nombre","");
+  version++;const mod=Date.now(),por=LS.get("nombre","");
   for(const[id,p]of Object.entries(ch)){
     if(p===null){delete cards[id];if(conn)pend[id]=null;continue}
     const q={...p,mod,por};
@@ -337,12 +355,20 @@ const base = c=>`${/^(localhost|127\.0\.0\.1)(:|$)/.test(c.db)?"http":"https"}:/
 const ruta = (c,id)=>`${base(c)}/tableros/${c.t}/tarjetas${id?"/"+id:""}.json`;
 function hostOk(h){return /^[a-z0-9-]+(\.[a-z0-9-]+)?\.(firebaseio\.com|firebasedatabase\.app)$/.test(h)||(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^(localhost|127\.0\.0\.1):\d+$/.test(h))}
 const poner = e=>{estado=e;pintarEquipo()};
+function pedir(url,op={}){const a=new AbortController(),t=setTimeout(()=>a.abort(),15000);return fetch(url,{...op,signal:a.signal,cache:"no-store"}).finally(()=>clearTimeout(t))}
+let version=0,sondeo=null;       // Si la red no permite el canal en vivo, se consulta cada 15 segundos
+async function sondear(){
+  if(!conn||document.hidden||ocupado)return;const c0=conn,v=version;
+  try{const r=await pedir(ruta(c0));if(!r.ok)throw 0;const d=await r.json();if(conn!==c0||v!==version||!sondeo)return;cards=normaT(d);superponer();guardar();poner("ok");pintar()}
+  catch{if(conn===c0&&sondeo)poner("off")}
+}
+const finSondeo = ()=>{clearInterval(sondeo);sondeo=null};
 async function enviar(){
   if(ocupado||!conn)return;ocupado=true;const c0=conn;let rech=0;
   try{
     for(const id of Object.keys(pend)){
       const p=pend[id];
-      const r=await fetch(ruta(c0,id),p===null?{method:"DELETE"}:{method:"PATCH",body:JSON.stringify(p)});
+      const r=await pedir(ruta(c0,id),p===null?{method:"DELETE"}:{method:"PATCH",body:JSON.stringify(p)});
       if(conn!==c0)return;
       if(!r.ok&&(r.status>=500||r.status===429))throw 0;
       if(!r.ok)rech++;
@@ -358,7 +384,8 @@ async function enviar(){
 }
 function escuchar(){
   es?.close();es=null;if(!conn)return;
-  const c0=conn,s=es=new EventSource(ruta(conn));
+  const c0=conn,s=es=new EventSource(ruta(conn));let llego=false;
+  setTimeout(()=>{if(conn===c0&&es===s&&!llego&&!sondeo){sondeo=setInterval(sondear,15000);sondear()}},6000);
   const ev=f=>e=>{if(conn!==c0)return;let m;try{m=JSON.parse(e.data)}catch{return}if(!m)return;f(m);superponer();guardar();poner("ok");pintar()};
   const pon=(path,v)=>{
     const[id,campo]=path.split("/").filter(Boolean);
@@ -366,19 +393,19 @@ function escuchar(){
     const c=norma(id,campo?{...cards[id],[campo]:v}:v);
     if(c)cards[id]=c;else delete cards[id];
   };
-  s.addEventListener("put",ev(m=>{reint=0;pon(m.path,m.data)}));
+  s.addEventListener("put",ev(m=>{llego=true;finSondeo();reint=0;pon(m.path,m.data)}));
   s.addEventListener("patch",ev(m=>{const id=m.path.split("/").filter(Boolean)[0];
     if(id){const c=norma(id,{...cards[id],...m.data});if(c)cards[id]=c}
     else for(const[k,v]of Object.entries(m.data||{}))pon("/"+k,v)}));
-  const caer=()=>{if(es!==s)return;poner("off");if(s.readyState===2){es=null;setTimeout(()=>{if(conn===c0&&!es)escuchar()},Math.min(60000,2000*2**reint++))}};
+  const caer=()=>{if(es!==s)return;if(!sondeo)poner("off");if(s.readyState===2){es=null;if(!sondeo&&reint>1){sondeo=setInterval(sondear,15000);sondear()}setTimeout(()=>{if(conn===c0&&!es)escuchar()},Math.min(60000,2000*2**reint++))}};
   s.addEventListener("cancel",()=>{s.close();caer()});
   s.onerror=caer;
 }
 async function probar(c){        // Devuelve "" si la base responde y está protegida; si no, explica qué falta
-  let r;try{r=await fetch(ruta(c))}catch{return "No hay respuesta de esa dirección. Revisa que esté bien copiada y que tengas internet."}
+  let r;try{r=await pedir(ruta(c))}catch{return "No hay respuesta de esa dirección. Revisa que esté bien copiada y que tengas internet."}
   if(r.status===401||r.status===403)return "La base responde, pero todavía no acepta este tablero. Pega las reglas del paso 2 en la pestaña Reglas y presiona Publicar.";
   if(!r.ok)return "Esa dirección no corresponde a una base activa. Cópiala de nuevo desde la pestaña Datos de Realtime Database.";
-  try{const a=await fetch(base(c)+"/.json?shallow=true");if(a.ok)return "La base está abierta a cualquier persona. Reemplaza sus reglas por las del paso 2 y presiona Publicar."}catch{}
+  try{const a=await pedir(base(c)+"/.json?shallow=true");if(a.ok)return "La base está abierta a cualquier persona. Reemplaza sus reglas por las del paso 2 y presiona Publicar."}catch{}
   return "";
 }
 function conectar(c,subir){
@@ -389,7 +416,7 @@ function conectar(c,subir){
   pintar();
 }
 function desconectar(){
-  es?.close();es=null;conn=null;pend={};
+  es?.close();es=null;finSondeo();conn=null;pend={};
   const loc=normaT(LS.get("tarjetas",{}));
   if(Object.keys(loc).length)cards=loc;
   ["conexion","pendientes","copiaEquipo"].forEach(k=>LS.set(k,null));guardar();poner("local");pintar();
@@ -434,7 +461,7 @@ function alertas(){
 function planificar(o){
   const cs=Object.values(cards).filter(c=>c.estado!=="fin").map(c=>({...c,...(o.cambios[c.id]||{})})), M=Object.fromEntries(cs.map(c=>[c.id,c]));
   const res={},ocup={},cola=[];
-  const bloq=c=>{if(c.equipo&&c.ini&&c.fin)(ocup[c.equipo.toLowerCase()]??=[]).push([c.ini,c.fin])};
+  const bloq=c=>{if(c.equipo&&c.ini&&c.fin){const k=c.equipo.toLowerCase();(ocup[k]=ocup[k]||[]).push([c.ini,c.fin])}};
   const queda=(c,mot,quieto)=>{let fin=c.fin;if(quieto&&c.ini&&c.dur&&o.cambios[c.id]&&dias(c)!==dias(cards[c.id]))fin=finDe(c.ini,dias(c));res[c.id]={c,ini:c.ini,fin,mot};bloq({...c,fin})};
   for(const c of cs){
     if(o.mantener&&c.estado!=="pend")queda(c,"Se mantiene: ya está en curso",true);
@@ -461,50 +488,53 @@ function planificar(o){
 /* ============ 7. PANTALLA ============ */
 let vista=LS.get("vista","tablero")==="roadmap"?"roadmap":"tablero", F={p:"",e:"",q:""}, AL=[], arrastrando=false;
 const pasa = c=>(!F.p||c.prio===F.p)&&(!F.e||c.estado===F.e)&&(!F.q||(F.q==="-"?!c.equipo:c.equipo.toLowerCase()===F.q));
-const insig = id=>{const a=AL.filter(x=>x.ids.includes(id));return a.length?`<span class="ins ${a[0].niv}">${pl(a.length,"alerta")}</span>`:""};
+const insig = id=>{const a=AL.filter(x=>x.ids.includes(id));return a.length?`<span class="ins" title="${pl(a.length,"alerta")}" aria-label="${pl(a.length,"alerta")}">! ${a.length}</span>`:""};
 function pintarEquipo(){
-  const b=$("#bEquipo"),n=Object.keys(pend).length;b.dataset.e=estado;
+  const b=$("#bEquipo"),n=Object.keys(pend).length;b.hidden=false;b.dataset.e=estado;
   const t={local:["Solo en este dispositivo","Compartir"],con:["Conectando…","Equipo"],ok:["Equipo conectado","Equipo"],off:[n?`Sin conexión, ${pl(n,"cambio pendiente","cambios pendientes")}`:"Sin conexión","Sin red"]}[estado];
   $("span",b).innerHTML=`<span class="solo-d">${t[0]}</span><span class="solo-m">${t[1]}</span>`;
 }
 function pintar(){
   if(arrastrando)return;
   const T=Object.values(cards),n=e=>T.filter(c=>c.estado===e).length;AL=alertas();
-  $("#res").innerHTML=[["Desarrollos",T.length],["En curso",n("dev")+n("rev")],["Pendientes",n("pend")],["Finalizados",n("fin")]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  const nP=n("pend"),nC=n("dev")+n("rev"),nF=n("fin"),pc=x=>T.length?x/T.length*100:0;
+  $("#res").innerHTML=[["Total",T.length],["En curso",nC],["Pendientes",nP],["Finalizados",nF]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  $("#avz").hidden=$("#ctl").hidden=false;
+  $("#avz").innerHTML=`<div aria-hidden="true"><i style="width:${pc(nP)}%;background:var(--azul-claro)"></i><i style="width:${pc(nC)}%;background:var(--azul)"></i><i style="width:${pc(nF)}%;background:var(--ok)"></i></div><span>${Math.round(pc(nF))}% finalizado</span>`;
   const ops=(s,v,t,o)=>{s.innerHTML=`<option value="">${t}</option>`+o.map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join("");s.value=v;s.classList.toggle("on",!!v)};
   if(F.q&&F.q!=="-"&&!equipos().some(e=>e.toLowerCase()===F.q))F.q="";
-  ops($("#fPrio"),F.p,"Toda prioridad",PRIOS.map(([a,b])=>[a,"Prioridad "+b.toLowerCase()]));ops($("#fEst"),F.e,"Todo estado",ESTADOS);
-  ops($("#fEq"),F.q,"Todo equipo",[...equipos().map(e=>[e.toLowerCase(),e]),["-","Sin equipo"]]);
-  const nf=[F.p,F.e,F.q].filter(Boolean).length;$("#bLimpiar").hidden=!nf;$("#bFiltros").textContent=nf?`Filtros (${nf})`:"Filtros";
-  const ba=$("#bAlertas");ba.className="btn "+(AL[0]?.niv||"");ba.textContent=AL.length?pl(AL.length,"alerta"):"Sin alertas";
+  ops($("#fPrio"),F.p,"Todas las prioridades",PRIOS.map(([a,b])=>[a,"Prioridad "+b.toLowerCase()]));ops($("#fEst"),F.e,"Todos los estados",ESTADOS);
+  ops($("#fEq"),F.q,"Todos los equipos",[...equipos().map(e=>[e.toLowerCase(),e]),["-","Sin equipo"]]);
+  const nf=[F.p,F.e,F.q].filter(Boolean).length;$("#bLimpiar").disabled=!nf;$("#bFiltros").textContent=nf?`Filtros (${nf})`:"Filtros";
+  const ba=$("#bAlertas");ba.innerHTML="Alertas"+(AL.length?`<span class="num ${AL[0].niv}">${AL.length}</span>`:"");
   document.querySelectorAll(".vista button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===vista));
   const m=$("#main"),sx=$(".tab",m)?.scrollLeft||0,foco=document.activeElement?.closest?.("#main [data-id]")?.dataset.id;
-  m.innerHTML=(T.length?"":`<div class="inicio"><h2>Ingresa el primer desarrollo</h2><p>Basta con el nombre. La estimación, las fechas y el equipo se pueden completar después.</p><button class="btn prim" data-ac="nuevo">Nuevo desarrollo</button></div>`)+(vista==="tablero"?htmlTablero():T.length?htmlRoadmap():"");
+  m.innerHTML=vista==="tablero"?htmlTablero():htmlRoadmap();
   const t=$(".tab",m);if(t)t.scrollLeft=sx;
   if(foco)$(`[data-id="${foco}"]`,m)?.focus({preventScroll:true});
   pintarEquipo();
 }
+const iOrd='<svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13V2M2 4.500 4.500 2 7 4.500M10.500 2v11M8 10.500l2.500 2.500 2.500-2.500"/></svg>', iMas='<svg width="15" height="15" viewBox="0 0 15 15" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" aria-hidden="true"><path d="M7.500 2v11M2 7.500h11"/></svg>';
 function htmlTablero(){
   const cs=ESTADOS.filter(e=>!F.e||F.e===e[0]);
   return `<div class="tab${cs.length===1?" una":""}">`+cs.map(([e,nom])=>{
     const todas=enEst(e),l=todas.filter(pasa);
-    return `<section class="col" data-e="${e}" aria-label="${nom}"><header><span class="est">${l.length}</span><h2>${nom}</h2>${todas.length>1?`<button class="ord" data-ac="ordenar" data-e="${e}" aria-label="Ordenar ${nom} por prioridad" title="Ordenar por prioridad">Ordenar</button>`:""}</header>
-    <ul class="lista">${l.map(htmlTarjeta).join("")||(todas.length?`<li class="vacio">Ninguno coincide con los filtros.</li>`:Object.keys(cards).length?`<li class="vacio">Arrastra aquí un desarrollo.</li>`:"")}</ul></section>`}).join("")+"</div>";
+    return `<section class="col" data-e="${e}" aria-label="${nom}"><header><h2>${nom}</h2><span class="cta">${l.length}</span><button class="ico ord" data-ac="ordenar" data-e="${e}" aria-label="Ordenar ${nom} por prioridad" title="Ordenar por prioridad" ${todas.length<2?"disabled":""}>${iOrd}</button><button class="ico" data-ac="nuevo" data-e="${e}" aria-label="Nuevo desarrollo en ${nom}" title="Nuevo desarrollo">${iMas}</button></header>
+    <ul class="lista">${l.map(htmlTarjeta).join("")||`<li class="vacio">${todas.length?"Ninguno coincide con los filtros.":Object.keys(cards).length?"Sin desarrollos. Arrastra una tarjeta aquí.":"Sin desarrollos. Agrega uno con el botón +."}</li>`}</ul></section>`}).join("")+"</div>";
 }
 function htmlTarjeta(c){
-  return `<li class="tj" data-id="${c.id}" data-p="${c.prio}" data-ac="ver" tabindex="0" role="button"><h3>${esc(c.nombre)}</h3>
-  <div class="l1">${prTxt(c.prio)}<span class="${c.equipo?"eq":""}">${esc(c.equipo||"Sin equipo")}</span><span>${fDur(c)}</span></div>
-  <div class="l1"><span>${fRango(c)}</span>${insig(c.id)}</div></li>`;
+  return `<li class="tj" data-id="${c.id}" data-p="${c.prio}" data-ac="ver" tabindex="0" role="button"><div class="l"><span>${PRIOS[prioN(c.prio)][1]}</span>${insig(c.id)}</div><h3>${esc(c.nombre)}</h3>
+  <div class="l"><span>${esc(c.equipo||"Sin equipo")}</span><span>${fDurC(c)}</span></div><div class="l"><span>${fCorto(c)}</span></div></li>`;
 }
 function htmlRoadmap(){
-  const g=[...equipos(),""].map(e=>[e,Object.values(cards).filter(c=>c.equipo.toLowerCase()===e.toLowerCase()&&pasa(c)).sort((a,b)=>prioN(a.prio)-prioN(b.prio)||a.orden-b.orden)]).filter(x=>x[1].length);
-  if(!g.length)return `<p class="vacio" style="padding:20px 16px">Ninguno coincide con los filtros.</p>`;
-  return `<div class="rm"><div class="rfila rcab"><span>Desarrollo</span><div class="hit">${ESTADOS.map(e=>`<span>${e[1]}</span>`).join("")}</div><span>Fechas tentativas</span></div>`+g.map(([e,l])=>{
+  const vis=Object.values(cards).filter(pasa),g=[...equipos(),""].map(e=>[e,vis.filter(c=>c.equipo.toLowerCase()===e.toLowerCase()).sort((a,b)=>prioN(a.prio)-prioN(b.prio)||a.orden-b.orden)]).filter(x=>x[1].length);
+  if(!g.length)return `<p class="vacio">${Object.keys(cards).length?"Ninguno coincide con los filtros.":"Aún no hay desarrollos. Crea el primero con «Nuevo desarrollo»."}</p>`;
+  return `<div class="rm"><div class="rfila rcab"><span></span><div class="hit">${ESTADOS.map(e=>`<span>${e[1]} <span>(${vis.filter(c=>c.estado===e[0]).length})</span></span>`).join("")}</div><span></span></div>`+g.map(([e,l])=>{
     const av=Math.round(l.reduce((s,c)=>s+AVANCE[c.estado],0)/l.length);
-    return `<section><div class="rgr"><h2>${esc(e||"Sin equipo")}</h2><div class="pb" aria-hidden="true"><i style="width:${av}%"></i></div><span class="sutil">${av} % de avance en ${pl(l.length,"desarrollo")}</span></div>`+l.map(c=>{
+    return `<section><div class="rgr"><h2>${esc(e||"Sin equipo")}</h2><span>${pl(l.length,"desarrollo")} · ${av}% de avance</span></div>`+l.map(c=>{
       const k=ESTADOS.findIndex(x=>x[0]===c.estado),dp=c.deps.map(d=>cards[d]?.nombre).filter(Boolean);
-      return `<button class="rfila" data-ac="ver" data-id="${c.id}"><div><div class="rn">${esc(c.nombre)}</div><div class="l1">${prTxt(c.prio)}<span class="restado">${ESTADO1[c.estado]}</span><span>${fDur(c)}</span>${insig(c.id)}</div>${dp.length?`<div class="l1"><span>Depende de ${esc(dp.join(", "))}</span></div>`:""}</div>
-      <div class="via${c.estado==="fin"?" f":""}" role="img" aria-label="Estado: ${ESTADO1[c.estado]}">${ESTADOS.map((_,i)=>`<i class="${i<=k?"h":""}${i===k&&c.estado!=="fin"?" a":""}"></i>`).join("")}</div><div class="rfe">${fRango(c)}</div></button>`}).join("")+"</section>"}).join("")+"</div>";
+      return `<button class="rfila" data-ac="ver" data-id="${c.id}"><div class="rno" data-p="${c.prio}"><div class="rn">${esc(c.nombre)}</div><div class="rl">Prioridad ${PRIOS[prioN(c.prio)][1].toLowerCase()} · ${fDurC(c)}<span class="restado"> · ${ESTADO1[c.estado]}</span></div>${dp.length?`<div class="rl">Depende de ${esc(dp.join(", "))}</div>`:""}</div>
+      <div class="via${c.estado==="fin"?" f":""}" role="img" aria-label="Estado: ${ESTADO1[c.estado]}">${ESTADOS.map((_,i)=>`<i class="${i<=k?"h":""}${i===k?" a":""}"></i>`).join("")}</div><div class="rfe"><span>${fCorto(c)}</span>${insig(c.id)}</div></button>`}).join("")+"</section>"}).join("")+"</div>";
 }
 
 /* ---- Paneles ---- */
@@ -531,7 +561,7 @@ function verDetalle(id){
   <footer><button class="btn prim" data-ac="editar" data-id="${id}">Editar</button><button class="btn" data-ac="duplicar" data-id="${id}">Duplicar</button><button class="btn pel sep" data-ac="eliminar" data-id="${id}">Eliminar</button></footer>`,"",{id});
 }
 
-function formulario(id){
+function formulario(id,est="pend"){
   const c=id?cards[id]:norma("nueva",{nombre:"-",prio:"media",equipo:F.q&&F.q!=="-"?equipos().find(e=>e.toLowerCase()===F.q):""});if(!c)return cerrar();
   const otros=Object.values(cards).filter(x=>x.id!==id).sort((a,b)=>a.nombre.localeCompare(b.nombre,"es")),sf=!c.ini&&!c.fin;
   abrir("form",`${cabeza(id?"Editar desarrollo":"Nuevo desarrollo")}<form class="cpo" id="fm" novalidate>
@@ -544,7 +574,7 @@ function formulario(id){
   <div class="dos" id="cFec"><label><span class="sutil">Inicio</span><input type="date" name="ini" min="2000-01-01" max="2099-12-31" value="${c.ini||""}"></label><label><span class="sutil">Término</span><input type="date" name="fin" min="2000-01-01" max="2099-12-31" value="${c.fin||""}"></label></div><p class="nota" id="nFec"></p><p class="err" id="eFec" role="alert" hidden>El término no puede ser anterior al inicio.</p></fieldset>
   <fieldset><legend>Depende de</legend>${otros.length?`<div class="deps">${otros.map(x=>{const ci=id&&!c.deps.includes(x.id)&&llega(x.id,id);return `<label class="chk"><input type="checkbox" name="deps" value="${x.id}"${c.deps.includes(x.id)?" checked":""}${ci?" disabled":""}><span>${esc(x.nombre)}${ci?` <span class="sutil">(ya depende de este desarrollo)</span>`:""}</span></label>`}).join("")}</div>`:`<p class="nota">Cuando haya más desarrollos podrás elegirlos aquí.</p>`}</fieldset>
   <label class="campo"><span>Observaciones</span><textarea name="obs" maxlength="4000">${esc(c.obs)}</textarea></label></form>
-  <footer><button class="btn prim" data-ac="guardar">${id?"Guardar cambios":"Crear desarrollo"}</button><button class="btn" data-ac="${id?"ver":"cerrar"}" data-id="${id||""}">Cancelar</button></footer>`,"",{id,orig:id?{...c}:null});
+  <footer><button class="btn prim" data-ac="guardar">${id?"Guardar cambios":"Crear desarrollo"}</button><button class="btn" data-ac="${id?"ver":"cerrar"}" data-id="${id||""}">Cancelar</button></footer>`,"",{id,est,orig:id?{...c}:null});
   ajustar();
 }
 function ajustar(ori){           // Mantiene coherentes estimación, inicio y término mientras se edita
@@ -574,7 +604,7 @@ function guardarForm(){
     const d={};for(const k in n)if(JSON.stringify(n[k])!==JSON.stringify(panel.orig[k]))d[k]=n[k];   // solo lo que cambió, para no pisar a otros
     if(Object.keys(d).length)cambiar({[id]:d});
     verDetalle(id);aviso("Cambios guardados");
-  }else{cambiar({["d"+azar(10)]:{...n,estado:"pend",orden:ultimo("pend"),cierre:null}});cerrar();aviso("Desarrollo creado en Por desarrollar")}
+  }else{cambiar({["d"+azar(10)]:{...n,...cambioEstado({},panel.est),orden:ultimo(panel.est)}});const en=ESTADOS.find(x=>x[0]===panel.est)[1];cerrar();aviso(`Desarrollo creado en ${en}`)}
 }
 function verAlertas(){
   abrir("alertas",cabeza("Alertas de planificación")+`<div class="cpo">${AL.length?AL.map(a=>`<button class="alr ${a.niv}" data-ac="ver" data-id="${a.ids[0]}">${esc(a.txt)}</button>`).join("")+`<p class="nota">En rojo, los conflictos que hay que resolver. En amarillo, lo que conviene vigilar. Replanificar corrige los cruces de fechas de lo que tiene estimación.</p>`:`<p>No hay conflictos de fechas ni dependencias pendientes.</p>`}</div>${AL.length?`<footer><button class="btn prim" data-ac="replan">Replanificar</button></footer>`:""}`);
@@ -604,7 +634,7 @@ function verDatos(){
 let cfg={db:"",t:azar(32)};
 const inNom = ()=>`<label class="campo"><span>Tu nombre (opcional)</span><input id="qNom" maxlength="60" value="${esc(LS.get("nombre",""))}" autocomplete="name"></label><p class="nota">Se muestra junto a los cambios que hagas.</p>`;
 function verEquipo(){
-  if(conn)return abrir("equipo",`${cabeza("Tablero del equipo")}<div class="cpo"><p>Los cambios se guardan en la base compartida y llegan a todos al instante.${estado==="off"?" Ahora no hay conexión: lo que edites se enviará cuando vuelva.":""}</p>
+  if(conn)return abrir("equipo",`${cabeza("Tablero del equipo")}<div class="cpo"><p>Los cambios se guardan en la base compartida y llegan a todos en segundos.${estado==="off"?" Ahora no hay conexión: lo que edites se enviará cuando vuelva.":""}</p>
     <label class="campo"><span>Enlace para el equipo</span><input id="qLnk" readonly value="${esc(enlace())}"></label><p class="nota">Quien tenga este enlace puede ver y editar el tablero. Compártelo solo con el equipo y no lo publiques.</p><p style="margin-top:10px"><button class="btn prim" data-ac="copiarEnlace">Copiar enlace</button></p>${inNom()}</div>
     <footer><button class="btn pel" data-ac="desconectar">Desconectar este dispositivo</button></footer>`,"medio");
   abrir("equipo",`${cabeza("Compartir con el equipo")}<div class="cpo"><p>Ahora los datos están solo en este navegador. Conéctalo para que todos trabajen en el mismo tablero.</p>
@@ -635,7 +665,7 @@ function csv(){
 
 /* ============ 8. ACCIONES ============ */
 const AC={
-  nuevo:()=>formulario(),cerrar,alertas:verAlertas,datos:verDatos,equipo:verEquipo,replan:()=>replan(true),guardar:guardarForm,
+  nuevo:b=>formulario(null,b.dataset.e),cerrar,alertas:verAlertas,datos:verDatos,equipo:verEquipo,replan:()=>replan(true),guardar:guardarForm,
   ver:(b)=>b.dataset.id?verDetalle(b.dataset.id):cerrar(),editar:b=>formulario(b.dataset.id),
   vista:b=>{vista=b.dataset.v;LS.set("vista",vista);pintar()},limpiar:()=>{F={p:"",e:"",q:""};pintar()},
   filtros:b=>b.setAttribute("aria-expanded",$("#filtros").classList.toggle("ab")),
@@ -680,8 +710,8 @@ dlg.addEventListener("change",e=>{
   if(t.id==="qNom")return LS.set("nombre",t.value.trim());
   if(panel?.tipo==="replan"){
     if(t.id==="rDesde"){if(esF(t.value))rp.desde=t.value}else if(t.id==="rMan")rp.mantener=t.checked;else if(t.id==="rAsi")rp.asignar=t.checked;
-    else{const id=t.closest("tr").dataset.id,b=cards[id],x=rp.cambios[id]??={prio:b.prio,dur:b.dur,uni:b.uni},k=t.dataset.r;
-      if(k==="prio")x.prio=t.value;else if(k==="dur"){const n=+t.value;if(Number.isInteger(n)&&n>0&&n<1000)x.dur=n}else if(t.value==="x")x.dur=null;else{x.uni=t.value;x.dur??=1}
+    else{const id=t.closest("tr").dataset.id,b=cards[id],x=rp.cambios[id]=rp.cambios[id]||{prio:b.prio,dur:b.dur,uni:b.uni},k=t.dataset.r;
+      if(k==="prio")x.prio=t.value;else if(k==="dur"){const n=+t.value;if(Number.isInteger(n)&&n>0&&n<1000)x.dur=n}else if(t.value==="x")x.dur=null;else{x.uni=t.value;x.dur=x.dur||1}
       replan();return $(`tr[data-id="${id}"] [data-r=${k}]`,dlg)?.focus()}
     replan();
   }
@@ -737,7 +767,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&D?.on)soltar(false)
 
 /* ============ 10. INICIO ============ */
 cards=normaT(LS.get(conn?"copiaEquipo":"tarjetas",{}));if(conn)superponer();
-pintar();if(conn){escuchar();enviar()}
+pintar();window.listo=true;if(conn){escuchar();enviar()}
+addEventListener("load",()=>{try{new FontFace("Figtree","url(figtree.woff2)",{weight:"300 900"}).load().then(f=>document.fonts.add(f)).catch(()=>{})}catch{}});   // la letra nunca frena la carga
 function revisarEnlace(){if(!location.hash.startsWith("#equipo="))return;const c=leerEnlace(location.hash);history.replaceState(null,"",location.pathname+location.search);unirse(c)}
 revisarEnlace();addEventListener("hashchange",revisarEnlace);
 addEventListener("storage",e=>{if(!e.key?.startsWith("roadmap."))return;if(e.key==="roadmap.conexion")return location.reload();if(!conn&&e.key==="roadmap.tarjetas"){cards=normaT(LS.get("tarjetas",{}));pintar()}});
