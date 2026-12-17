@@ -52,7 +52,7 @@ Todo está en `index.html`, con secciones numeradas. Lo más común:
 | Equipos predeterminados | Sección 3, línea `EQUIPOS` |
 | Nombres de los estados | Sección 3, `ESTADOS` y `ESTADO1` |
 | Porcentaje de avance por estado | Sección 3, `AVANCE` |
-| Colores | Sección 1 |
+| Colores (modo claro y modo oscuro) | Sección 1 |
 | Feriados | Sección 4, función `feriados` |
 
 **Directo en GitHub:** abre `index.html`, presiona el lápiz, edita y presiona **Commit changes**. La página se actualiza en un par de minutos, sin tocar los datos.
@@ -71,7 +71,7 @@ Luego reemplaza el archivo en GitHub con **Add file > Upload files**.
 
 - **Plazos:** días hábiles, sin fines de semana ni feriados nacionales de Chile. Una semana son 5 días hábiles. No considera feriados regionales ni los que se creen por ley a futuro.
 - **Avance del roadmap:** Por desarrollar 0 %, En desarrollo 33 %, En revisión 67 %, Finalizado 100 %. El de cada equipo es el promedio simple de sus desarrollos. Refleja la etapa, no las horas trabajadas.
-- **Replanificar:** un desarrollo a la vez por equipo, primero la prioridad más alta, sin empezar antes de que terminen sus dependencias. Lo que bloquea a un desarrollo prioritario se adelanta con él. Lo que está «Por estimar» no recibe fechas. Muestra la propuesta antes de aplicarla.
+- **Replanificar:** un desarrollo a la vez por equipo (se puede desactivar), primero la prioridad más alta, sin empezar antes de que terminen sus dependencias. Lo que bloquea a un desarrollo prioritario se adelanta con él. Lo que está «Por estimar» no recibe fechas. Muestra la propuesta antes de aplicarla.
 
 ## 7. Si la página no abre en un computador
 

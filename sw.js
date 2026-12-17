@@ -1,6 +1,6 @@
 /* Permite abrir la aplicación sin internet o con una red lenta.
    Intenta la versión publicada; si no responde en 3 segundos, abre la última copia guardada y la actualiza para la próxima vez. */
-const CACHE = "roadmap-v2";
+const CACHE = "roadmap-v3";
 const ARCHIVOS = ["./", "manifest.webmanifest", "figtree.woff2", "icono-192.png", "icono-512.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => Promise.all(ARCHIVOS.map(a => c.add(a).catch(() => {})))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("roadmap-") && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
